@@ -73,15 +73,40 @@ Eight records exceed the  input limit of 2,048 characters.
 | HTTPS | 184,046 |
 | Other | 0 |
 
-## Preprocessing Plan
+## Data preprocessing
 
-- Retain the URL and label columns.
-- Remove duplicate URLs.
-- Exclude URLs exceeding 2,048 characters.
-- Preserve the original dataset.
-- Calculate features directly from each URL.
+The preprocessing script retains the URL and label columns and
+validates the dataset before removing duplicate records.
 
-The initial model will be trained without class resampling.
+Where a URL occurs more than once, the first occurrence is retained.
+URLs exceeding 2,048 characters are excluded to match the application's
+input length limit.
+
+The original dataset remains unchanged.
+
+| Metric | Before | After |
+|---|---:|---:|
+| Total records | 235,795 | 235,362 |
+| Phishing records | 100,945 | 100,512 |
+| Legitimate records | 134,850 | 134,850 |
+| Duplicate URLs | 425 | 0 |
+| Missing values | 0 | 0 |
+| Maximum URL length | 6,097 | 1,769 |
+
+A total of 433 records were removed, consisting of 425 duplicate
+records and eight URLs exceeding the length limit. All removed
+records belonged to the phishing class.
+
+The processed dataset is stored locally at
+`data/processed/phiusiil_cleaned.csv` and is excluded from version
+control.
+
+To reproduce the preprocessing step, run the following command
+from the repository root.
+
+```bash
+python scripts/preprocess_dataset.py
+```
 
 ## Reproducing the analysis
 
