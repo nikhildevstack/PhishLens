@@ -1,7 +1,7 @@
 import pandas as pd
 import pytest
 
-from phishlens.features.analysis import count_feature_collisions
+from phishlens.features.analysis import compare_features, count_feature_collisions
 
 
 def test_count_feature_collisions() -> None:
@@ -72,3 +72,64 @@ def test_conflicting_labels_for_one_url_are_rejected() -> None:
 
     with pytest.raises(ValueError, match="conflicting labels"):
         count_feature_collisions(df)
+
+
+def test_compare_features_by_label() -> None:
+    df = pd.DataFrame(
+        {
+            "URL": [
+                "https://example.org",
+                "http://example.org/a",
+                "http://example.org/b",
+                "https://example.org/c123?id=4",
+            ],
+            "label": [1, 0, 0, 0],
+        },
+        index=[5, 2, 9, 14],
+    )
+    original = df.copy()
+
+    summary = compare_features(df)
+
+    assert len(summary) == 15
+    assert "label" not in summary.index
+    assert summary["Phishing"].loc["digit_count", "Mean"] == pytest.approx(4 / 3)
+    assert summary["Phishing"].loc["digit_count", "Median"] == 0
+    assert summary["Phishing"].loc["query_length", "Non-zero"] == 1
+    assert summary["Phishing"].loc["uses_https", "Non-zero (%)"] == pytest.approx(
+        100 / 3
+    )
+    assert summary["Legitimate"].loc["uses_https", "Non-zero (%)"] == 100
+    assert summary["Legitimate"].loc["path_length", "Non-zero"] == 0
+    pd.testing.assert_frame_equal(df, original)
+
+
+def test_compare_features_ignores_duplicate_urls() -> None:
+    df = pd.DataFrame(
+        {
+            "URL": [
+                "https://example.org",
+                "http://example.org/a",
+                "https://example.org/b",
+            ],
+            "label": [1, 0, 0],
+        }
+    )
+    repeated = pd.concat([df, df.iloc[[1]]])
+
+    pd.testing.assert_frame_equal(compare_features(df), compare_features(repeated))
+
+
+@pytest.mark.parametrize("label", [0, 1])
+def test_compare_features_requires_both_classes(label: int) -> None:
+    df = pd.DataFrame({"URL": ["https://example.org"], "label": [label]})
+
+    with pytest.raises(ValueError, match="Both phishing and legitimate"):
+        compare_features(df)
+
+
+def test_compare_features_rejects_conflicting_labels() -> None:
+    df = pd.DataFrame({"URL": ["https://example.org"] * 2, "label": [0, 1]})
+
+    with pytest.raises(ValueError, match="conflicting labels"):
+        compare_features(df)
