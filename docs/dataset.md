@@ -162,6 +162,50 @@ python scripts/split_dataset.py
 The generated CSV files are stored in `data/processed/splits/`
 and are excluded from version control.
 
+## Training data analysis
+
+The following checks use the 166,975 URLs in the training partition.
+
+### Feature collisions
+
+The 15 features produced 21,426 distinct combinations. Of these,
+172 occurred in both classes and accounted for 87,789 URLs.
+
+A classifier that assigns one label to each combination must
+misclassify some of these URLs. Assigning the more frequent label
+to each combination gives a minimum of 528 errors on the training
+partition. This limit applies only to the current set of features.
+
+### Differences between classes
+
+| URL characteristic | Phishing (72,677) | Legitimate (94,298) |
+|---|---:|---:|
+| Uses HTTPS | 49.08% | 100.00% |
+| Contains a path | 60.56% | 0.00% |
+| Contains a query | 5.92% | 0.00% |
+| Contains a digit | 48.65% | 2.66% |
+| Contains a hyphen | 36.45% | 7.57% |
+| Contains a subdomain | 64.86% | 99.97% |
+
+### Rule-based baseline
+
+The baseline flags a URL as phishing if it uses HTTP or contains
+a non-empty path or query. Phishing (label 0) is the positive class.
+
+| Actual class | Predicted phishing | Predicted legitimate |
+|---|---:|---:|
+| Phishing | 71,139 | 1,538 |
+| Legitimate | 0 | 94,298 |
+
+The rule achieved 99.08% training accuracy. Every legitimate URL
+used HTTPS and had an empty path and query, so the rule could
+never produce a false positive on these examples.
+
+For example, the rule accepts `https://example.org` but flags
+`https://example.org/` because the trailing slash counts as a path.
+To measure false alarms on ordinary links, the evaluation data
+needs to include legitimate URLs with paths and queries.
+
 ## Reproducing the analysis
 
 Run the following command from the repository root with the
@@ -173,3 +217,12 @@ python scripts/stats_dataset.py
 
 The inspection script reads the original CSV file and reports
 aggregate statistics without modifying the dataset.
+
+After preprocessing and splitting the dataset, run the following
+commands to reproduce the training results.
+
+```bash
+python scripts/analyse_collisions.py
+python scripts/compare_features.py
+python scripts/evaluate_baseline.py
+```
