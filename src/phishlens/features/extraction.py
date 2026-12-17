@@ -1,12 +1,7 @@
 from ipaddress import ip_address
 from urllib.parse import parse_qsl, urlsplit
 
-import tldextract
-
-_DOMAIN_EXTRACTOR = tldextract.TLDExtract(
-    suffix_list_urls=(),
-    include_psl_private_domains=True,
-)
+from phishlens.domains import DOMAIN_EXTRACTOR
 
 
 def extract_character_features(url: str) -> dict[str, int | float]:
@@ -94,7 +89,7 @@ def count_subdomains(hostname: str) -> int:
     except ValueError:
         pass
 
-    result = _DOMAIN_EXTRACTOR(hostname)
+    result = DOMAIN_EXTRACTOR(hostname)
 
     if not result.suffix:
         return 0

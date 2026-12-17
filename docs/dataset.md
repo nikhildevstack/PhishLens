@@ -108,6 +108,60 @@ from the repository root.
 python scripts/preprocess_dataset.py
 ```
 
+## Dataset splitting
+
+The cleaned dataset was divided into training, validation and
+test partitions using scikit-learn's GroupShuffleSplit.
+
+URLs sharing a registered domain were assigned to the same
+partition. This reduces the risk of evaluating the model on
+domains already encountered during training.
+
+Domain extraction uses the bundled Public Suffix List provided
+by tldextract, with private suffixes enabled. IP addresses are
+grouped by their canonical address. Where a registered domain
+cannot be determined, the hostname is used instead.
+
+The split uses a fixed random seed of 42.
+
+| Partition | Records | Percentage | Domain groups |
+|---|---:|---:|---:|
+| Training | 166,975 | 70.94% | 138,394 |
+| Validation | 33,705 | 14.32% | 29,656 |
+| Testing | 34,682 | 14.74% | 29,656 |
+
+### Class distribution
+
+| Partition | Phishing | Legitimate |
+|---|---:|---:|
+| Training | 72,677 | 94,298 |
+| Validation | 13,449 | 20,256 |
+| Testing | 14,386 | 20,296 |
+
+The partition sizes differ slightly from the intended
+70/15/15 distribution because entire domain groups are
+assigned together.
+
+### Partition integrity
+
+All 235,362 records were preserved. No URL or domain group
+appeared in more than one partition.
+
+The training partition is used to fit models. The validation
+partition is used for model selection and parameter tuning.
+The test partition is reserved for final evaluation.
+
+### Reproducing the split
+
+Run the following command from the repository root.
+
+```bash
+python scripts/split_dataset.py
+```
+
+The generated CSV files are stored in `data/processed/splits/`
+and are excluded from version control.
+
 ## Reproducing the analysis
 
 Run the following command from the repository root with the
