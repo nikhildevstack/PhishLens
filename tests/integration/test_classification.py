@@ -47,8 +47,7 @@ def test_console(
     assert console.main() == 0
     output = capsys.readouterr().out
     for result in console.RESULTS.values():
-        assert result in output
-    assert output.count(console.WARNING) == 3
+        assert output.splitlines().count(result) == 1
     assert "Invalid or unsupported URL" in output
     assert "Unable to complete assessment" in output
     assert "example.org" not in output

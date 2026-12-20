@@ -14,7 +14,6 @@ RESULTS = {
     1: "No phishing indicators detected",
     -1: "Unable to determine risk reliably",
 }
-WARNING = ""
 
 
 def main() -> int:
@@ -65,7 +64,6 @@ def main() -> int:
             print("Unable to complete assessment.")
             continue
         print(message)
-        print(WARNING)
 
 
 if __name__ == "__main__":
