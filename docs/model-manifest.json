@@ -85,10 +85,5 @@
     "metrics_policy": "report coverage and abstentions with answered accuracy",
     "fresh_sample_contains_legitimate_urls": false,
     "report_sha256": "c7544d8f13272756f5894435446fc2bdee1c6148edd0bb725de5cbb66d926dcb"
-  },
-  "licensing": {
-    "source_code_license": "NOT SELECTED",
-    "model_redistribution_review": "PENDING",
-    "dataset_terms_reference": "docs/sources.md"
   }
 }
