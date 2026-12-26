@@ -7,11 +7,9 @@ requests during classification.
 
 ## Try it locally
 
-The repository includes the source code and tests. The trained model and
-benchmark data are separate. You can run the test suite without either.
+The repository includes the source code, tests and trained classification model. The benchmark datasets are separate and are not required to use the classifier.
 
-From the repository root on Linux, create a virtual environment. The December
-training run used Python 3.14.10 on Arch Linux.
+From the repository root on Linux, create a virtual environment. The December training run used Python 3.14.10 on Arch Linux.
 
 ```bash
 python -m venv .venv
@@ -20,10 +18,7 @@ python -m pip install -c requirements-model.txt -e ".[dev]"
 python -m pytest -q
 ```
 
-To check an address, place a trusted, matching pair of files at
-`models/ensemble.joblib` and `models/threshold.json`. If you have the source
-datasets, you can [train the model locally](#train-and-evaluate).
-Only load model files you trust. Loading a joblib file can execute code.
+The trained model and matching decision threshold are included in `models/`. Once the dependencies are installed, you can start PhishLens directly:
 
 ```bash
 python -m phishlens

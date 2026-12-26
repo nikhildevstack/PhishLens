@@ -8,7 +8,7 @@
 | Model type | Ensemble of URL-only text and structural classifiers |
 | Model artefact | `models/ensemble.joblib` |
 | Decision policy | Fixed validation-selected threshold in `models/threshold.json` |
-| Model version | December 2026 research model; release version not yet tagged |
+| Model version | v0.1.0 (December 2026 ensemble) |
 
 
 ## Intended use

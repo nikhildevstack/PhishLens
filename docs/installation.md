@@ -18,9 +18,9 @@ python -m pip install -e ".[dev]"
 
 The development environment used Python 3.14.10 on Arch Linux.
 
-## 3. Install the model artefacts
+## 3. Model artefacts
 
-The source repository does not contain the model or threshold files. Use the [training procedure](training.md) to create the following pair, or supply a trusted pair you already have.
+The repository includes the trained model and its matching decision threshold:
 
 ```text
 models/ensemble.joblib
