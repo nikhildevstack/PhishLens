@@ -1,0 +1,94 @@
+{
+  "manifest_schema_version": "1.0",
+  "project": "PhishLens",
+  "model_release": "v0.1.0",
+  "created_at_utc": "2026-12-26T13:54:11+00:00",
+  "artifact": {
+    "path": "models/ensemble.joblib",
+    "sha256": "b3876e563a5cdde7aadf2bebd45d9352c6b8f380ab25f89acb710f0e7ed2dbce"
+  },
+  "decision_policy": {
+    "path": "models/threshold.json",
+    "threshold": 0.08279405112472767,
+    "model_sha256": "b3876e563a5cdde7aadf2bebd45d9352c6b8f380ab25f89acb710f0e7ed2dbce",
+    "selection_partition": "validation",
+    "selection_method": "fixed threshold selected from validation scores only",
+    "sha256": "842b89e355a43115ddbfb0cd54dd255a7e0bfcdb054235c1491e2e61668eb71d",
+    "implementation": {
+      "path": "src/phishlens/modeling/decision.py",
+      "sha256": "5a4f3c1089e8f32bb8f1c2bcc834f906a311fcbb2aa08a267b1b3a6c69571005"
+    }
+  },
+  "runtime": {
+    "python": "3.14.10",
+    "dependencies": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1",
+      "joblib": "1.6.0",
+      "xgboost-cpu": "3.4.1",
+      "tldextract": "5.4.0"
+    },
+    "lockfile": {
+      "path": "requirements-model.txt",
+      "sha256": "902f9ce423b0f16d30ad001229d1eb2a5a9328330415ecb7b0c2a5138e910f09"
+    },
+    "platform": "Arch Linux",
+    "version_source": "December training run installation log"
+  },
+  "features": {
+    "input": "one HTTP or HTTPS URL string",
+    "feature_schema_version": "1.0",
+    "structural_feature_count": 119,
+    "feature_order_manifest": {
+      "path": "src/phishlens/features/url_statistics.py",
+      "sha256": "a7377c7288e51024852b4965e389f4bcf6c2fbbdc2dd02926448c77678335c0b",
+      "definition": "extract_url_statistics, character_statistics and KEYWORDS in source order"
+    },
+    "network_or_page_content_used": false
+  },
+  "training": {
+    "random_seed": 42,
+    "training_partitions": [
+      "train.csv",
+      "enriched.csv",
+      "extra.csv"
+    ],
+    "dataset_sources": [
+      "PhiUSIIL",
+      "PhreshPhish",
+      "StealthPhisher",
+      "Kaitholikkal and Arthi",
+      "Wangchuk",
+      "verified_online feed snapshot"
+    ],
+    "source_hash_manifest": {
+      "path": "src/phishlens/data/reference.py",
+      "sha256": "13c9b442e174c04d228f42756fbce16f65b4810761f6444bfc176ec5aa41f86d",
+      "table": "SOURCE_HASHES"
+    },
+    "benchmark_hash_manifest": {
+      "path": "src/phishlens/data/reference.py",
+      "sha256": "13c9b442e174c04d228f42756fbce16f65b4810761f6444bfc176ec5aa41f86d",
+      "table": "PARTITION_HASHES"
+    },
+    "hyperparameters_reference": "docs/training.md",
+    "provenance_file": "train_sources.csv",
+    "implementation": {
+      "path": "src/phishlens/modeling/ensemble.py",
+      "sha256": "5d417bd023170fc3a07809393385c6e7ed6204d5e12483fe4fccf8bb8d0a648d"
+    }
+  },
+  "evaluation": {
+    "report": "docs/evaluation.md",
+    "metrics_policy": "report coverage and abstentions with answered accuracy",
+    "fresh_sample_contains_legitimate_urls": false,
+    "report_sha256": "c7544d8f13272756f5894435446fc2bdee1c6148edd0bb725de5cbb66d926dcb"
+  },
+  "licensing": {
+    "source_code_license": "NOT SELECTED",
+    "model_redistribution_review": "PENDING",
+    "dataset_terms_reference": "docs/sources.md"
+  }
+}
