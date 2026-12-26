@@ -14,7 +14,7 @@ PhishLens is a personal machine-learning project that aims to estimate whether a
 - Display an cautionary result and explain its limitations.
 - Provide a repeatable training and evaluation workflow.
 
-## What it will not do
+## What it does not do
 
 The first version is  limited. It will not:
 
@@ -26,20 +26,7 @@ The first version is  limited. It will not:
 - Block websites or claim that a website is safe.
 
 A URL that receives a lower-risk result may still lead to a malicious website.
-## Planned approach
 
-The initial workflow is:
-
-1. Obtain a labelled phishing URL dataset and record its source and licence.
-2. Validate the labels, remove invalid records and inspect duplicates.
-3. Keep the URL text and label. Ignore precomputed features that require website content.
-4. Extract URL-only features, such as URL length, hostname structure, digit counts and special-character patterns.
-5. Split the data into training, validation and test partitions. Keep URLs from the same registrable domain in one partition.
-6. Train a simple baseline and compare it with a small number of candidate classifiers.
-7. Select the model using validation data and report final performance on the held-out test data.
-8. Save the model and the information needed to reproduce it.
-
-The same feature-extraction code and feature order must be used during training and prediction.
 
 ## Dataset
 
@@ -104,10 +91,3 @@ PhishLens/
 
 
 
-## Running the project
-
-Installation and usage instructions will be added after the interface, dependencies and project structure have been selected. The repository does not yet contain a trained model or a working application.
-
-## Licence
-
-The source-code licence has not yet been selected. The dataset has its own licence and attribution requirements. Those do not automatically determine the licence for this project.
